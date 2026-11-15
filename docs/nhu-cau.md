@@ -21,7 +21,7 @@
 
 - Bài mới thường cần kiến thức bài cũ; người học hay quên.
 - Khi bài mới nhắc tới kiến thức cũ → ôn luôn: **hỏi người học nhớ lại trước**, rồi mới giảng lại.
-- Sổ tay học tập lưu trên **Notion**: cuối mỗi buổi mentor ghi thẻ bài học; đầu bài mới mentor tra lại.
+- Sổ tay học tập lưu trong một **artifact trên claude.ai** (đã thử: chat mới đọc được artifact qua link): đầu buổi người học dán link sổ tay; cuối buổi mentor xuất bản sổ tay đã cập nhật. (Trước đó chọn Notion, đã bỏ.)
 
 ## Quyết định kỹ thuật
 
