@@ -1,4 +1,4 @@
-# claude-skills
+# my-ai-skills
 
 Kho skill cá nhân dùng với Claude Code. Mỗi skill là một thư mục trong `skills/`, được symlink vào `~/.claude/skills/` để Claude Code tự nạp.
 
@@ -21,11 +21,11 @@ scripts/
 ## Cài lên một máy
 
 ```bash
-git clone <url-repo> ~/claude-skills
+git clone <url-repo> ~/my-ai-skills
 ```
 
 ```bash
-~/claude-skills/scripts/install.sh
+~/my-ai-skills/scripts/install.sh
 ```
 
 Script symlink **từng** skill (không đè cả thư mục `~/.claude/skills`), nên skill cài từ nguồn khác vẫn giữ nguyên. Nếu đã có thư mục trùng tên mà không phải symlink, script bỏ qua và báo — không xoá. Chạy lại sau mỗi lần thêm skill mới; sửa skill có sẵn thì không cần chạy lại vì là symlink.
