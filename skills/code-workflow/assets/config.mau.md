@@ -13,7 +13,7 @@ Không ghi khoá, token, mật khẩu: chỉ ghi tên biến hoặc nơi cất.
 - Merge PR thường:
 - PR mức `dữ liệu`:
 - Phát hành, rollback:
-- Nội dung công khai (bài đăng, push, trả lời khách):
+- Trả lời khách, thông báo tới người dùng:
 
 ## Bảng việc
 - Công cụ và link:
@@ -72,7 +72,10 @@ Không ghi khoá, token, mật khẩu: chỉ ghi tên biến hoặc nơi cất.
 - Nơi nhận báo cáo vận hành:
 
 ## Mobile
-Chỉ điền khi dùng skill `code-workflow-mobile`. Các mục cần: xem đầu skill đó.
-
-## Marketing
-Chỉ điền khi dùng skill `code-workflow-marketing`. Các mục cần: xem đầu skill đó.
+Dự án không có app mobile thì ghi `không có`.
+- Mã app (bản thật, bản Dev):
+- Lệnh build Simulator, đường dẫn file `.app`:
+- Lệnh đẩy TestFlight, nơi cất API key (chỉ đường dẫn):
+- Lệnh dựng APK debug, lệnh smoke test:
+- OTA: lệnh phát, file cấu hình, các kênh, cách app chọn bản:
+- Máy ảo không được đụng tới:

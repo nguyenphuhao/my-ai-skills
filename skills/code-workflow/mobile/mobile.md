@@ -1,8 +1,3 @@
----
-name: code-workflow-mobile
-description: "Phần mobile của code-workflow: phát và gỡ OTA (live update), đẩy bản TestFlight, chạy và chụp app trên iOS Simulator, test Android trên emulator. Dùng khi người dùng nói 'phát OTA', 'rollback OTA', 'TestFlight', 'chạy trên Simulator', 'test Android', 'APK', 'emulator' trong một dự án app mobile."
----
-
 # Mobile
 
 Chọn một dòng, chỉ mở đúng file đó:
@@ -16,13 +11,12 @@ Chọn một dòng, chỉ mở đúng file đó:
 
 ## Cấu hình cần có
 
-Mục Mobile trong `.claude/code-workflow.md` của repo. Thiếu mục nào thì đọc repo tìm, vẫn thiếu thì hỏi, không đoán:
+Mục Mobile trong `.claude/code-workflow.md` của repo (cách vào tài khoản thử: config: Chạy thử). Thiếu mục nào thì đọc repo tìm, vẫn thiếu thì hỏi, không đoán:
 
 - Mã app (bundle id / package name), của bản thật và bản Dev.
 - Lệnh build cho Simulator, đường dẫn file `.app` tạo ra.
 - Lệnh build và đẩy TestFlight; nơi cất API key (chỉ ghi đường dẫn).
 - Lệnh dựng APK debug, lệnh smoke test.
-- Cách vào tài khoản thử trong app.
 - OTA: lệnh phát, file cấu hình, cách app chọn bản, các kênh.
 - Máy ảo để dành (vd. máy quay video) mà không được đụng tới.
 

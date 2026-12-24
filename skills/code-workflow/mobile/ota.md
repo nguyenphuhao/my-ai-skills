@@ -42,7 +42,7 @@ Nói rõ: máy nào nhận, máy nào không, gói mang thêm gì ngoài việc 
 2. Cài **đúng gói vừa tải lên** vào máy ảo có cùng mức native, mở lại app, xác nhận đang chạy đúng tên gói và luồng chính ổn. Không đạt thì dừng.
 3. Mở cho người dùng. Cấu hình nằm trong repo thì đi qua một PR riêng, diff chỉ có mục OTA.
 4. Đọc lại cấu hình trên production, tải lại gói và so mã băm nếu có.
-5. Ghi sổ theo dõi (`release.md` của skill `code-workflow`).
+5. Ghi sổ theo dõi ([release.md](../release.md)).
 
 ## 6. Gỡ
 

@@ -25,14 +25,14 @@ theo đường tắt này. Chưa có câu đồng ý thì không làm việc nà
 - Tắt công tắc: grep tên cờ trước để chắc nó tắt đúng chỗ lỗi.
 - Rollback web / API không lùi migration. Sau rollback, nền tảng deploy có thể ngừng tự đưa bản mới lên production: khi bản sửa đã merge, kiểm
   production đã trỏ về bản đó chưa.
-- App mobile: bản native đã phát không thu hồi được; OTA có thể không hạ cấp được. Xem skill `code-workflow-mobile`, file `ota.md`.
+- App mobile: bản native đã phát không thu hồi được; OTA có thể không hạ cấp được. Xem [mobile/ota.md](mobile/ota.md).
 - Chặn xong thì tự kiểm lại lỗi còn không, rồi báo một dòng.
 - Người dùng cần biết (mất dữ liệu, tính năng bị tắt lâu): soạn thông báo, người duyệt xem nguyên văn rồi mới gửi.
 - Lộ dữ liệu hay khoá: báo ngay người phụ trách bảo mật của công ty, giữ lại log, không tự kết luận phạm vi.
 
 ## 3. Sửa
 
-1. Tìm card của lỗi; chưa có thì tạo theo `code-workflow-add-idea`, `kind: bug`, ưu tiên cao nhất. Ghi triệu chứng, bản lỗi, đã chặn bằng gì.
+1. Tìm card của lỗi; chưa có thì tạo theo `them-y-tuong.md`, `kind: bug`, ưu tiên cao nhất. Ghi triệu chứng, bản lỗi, đã chặn bằng gì.
 2. Bỏ `plan.md`. Ghi thẳng lên card: `plan` một dòng, `criteria` (lỗi hết, và tính năng chạy lại sau khi mở chặn), một subtask, `status: coding`.
 3. Làm theo `build.md`, một PR, sửa nhỏ nhất đủ hết lỗi. Không dọn dẹp, không cải tiến kèm. Bắt buộc:
    - một test đỏ trước khi sửa và xanh sau khi sửa (không viết được thì ghi lý do trong PR);

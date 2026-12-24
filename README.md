@@ -46,29 +46,26 @@ Sau đó sửa `skills/ten-skill/SKILL.md`, chạy `python3 scripts/validate.py`
 - Không commit secret/API key vào skill.
 - Mỗi skill một commit rõ ràng (`feat(ten-skill): ...`, `fix(ten-skill): ...`).
 
-## Bộ code-workflow
+## Hai bộ quy trình
 
-Quy trình làm phần mềm với Claude: ý tưởng → plan → từng PR → merge → phát hành → theo dõi, có người duyệt ở các điểm quan trọng.
+Hai skill độc lập, cài riêng từng cái được. Mỗi skill có một bảng điều phối và chỉ mở đúng file của việc đang làm.
 
-| Skill | Việc |
-|---|---|
-| `code-workflow` | Skill chính: bảng điều phối, plan, build, release, lỗi gấp, kiểm vận hành |
-| `code-workflow-add-idea` | Ghi ý tưởng, bug thành card trên Bảng việc |
-| `code-workflow-mobile` | Tuỳ chọn: OTA, TestFlight, iOS Simulator, Android emulator |
-| `code-workflow-marketing` | Tuỳ chọn: bài đăng, video, thương hiệu, push |
+| Skill | Việc | File cấu hình trong repo dự án |
+|---|---|---|
+| `code-workflow` | Ý tưởng → plan → từng PR → merge → phát hành → theo dõi; lỗi gấp, kiểm vận hành, mobile (OTA, TestFlight, Simulator, Android) | `.claude/code-workflow.md` |
+| `marketing-workflow` | Bài đăng theo lô, video, thương hiệu, bài nhóm, push | `.claude/marketing-workflow.md` |
 
-**Dùng cho một dự án:** cài bằng `scripts/install.sh`, hoặc chép các thư mục `skills/code-workflow*` vào `.claude/skills/` của repo dự án để cả team có chung.
-Các thư mục phải nằm cạnh nhau. Rồi mở Claude Code trong repo đó và gõ:
+**Dùng cho một dự án:** cài bằng `scripts/install.sh`, hoặc chép thư mục skill cần dùng vào `.claude/skills/` của repo dự án để cả team có chung. Rồi mở
+Claude Code trong repo đó và gõ:
 
 ```text
 /code-workflow thiết lập cho repo này
 ```
 
-Claude đọc repo, hỏi phần còn thiếu, rồi tạo `.claude/code-workflow.md` chứa mọi thứ riêng của dự án (lệnh, người duyệt, Bảng việc, cách phát hành, cách lùi).
-Skill không chứa thông tin của dự án nào. Sau đó:
-
 ```text
-/code-workflow làm epic <tên hoặc link card>
+/marketing-workflow thiết lập cho sản phẩm này
 ```
 
-Dự án phải tự có: lệnh test, cách chạy với dữ liệu thử, script build mobile nếu dùng phần mobile, và nơi đọc log lỗi nếu dùng kiểm vận hành.
+Claude đọc repo, hỏi phần còn thiếu, rồi tạo file cấu hình chứa mọi thứ riêng của dự án. Skill không chứa thông tin của dự án nào.
+
+Dự án phải tự có: lệnh test, cách chạy với dữ liệu thử, script build mobile nếu có app, và nơi đọc log lỗi nếu dùng kiểm vận hành.
