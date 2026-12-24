@@ -45,3 +45,30 @@ Sau đó sửa `skills/ten-skill/SKILL.md`, chạy `python3 scripts/validate.py`
 - Giữ `SKILL.md` ngắn gọn; nội dung dài tách ra `references/` và trỏ tới từ `SKILL.md`.
 - Không commit secret/API key vào skill.
 - Mỗi skill một commit rõ ràng (`feat(ten-skill): ...`, `fix(ten-skill): ...`).
+
+## Bộ code-workflow
+
+Quy trình làm phần mềm với Claude: ý tưởng → plan → từng PR → merge → phát hành → theo dõi, có người duyệt ở các điểm quan trọng.
+
+| Skill | Việc |
+|---|---|
+| `code-workflow` | Skill chính: bảng điều phối, plan, build, release, lỗi gấp, kiểm vận hành |
+| `code-workflow-add-idea` | Ghi ý tưởng, bug thành card trên Bảng việc |
+| `code-workflow-mobile` | Tuỳ chọn: OTA, TestFlight, iOS Simulator, Android emulator |
+| `code-workflow-marketing` | Tuỳ chọn: bài đăng, video, thương hiệu, push |
+
+**Dùng cho một dự án:** cài bằng `scripts/install.sh`, hoặc chép các thư mục `skills/code-workflow*` vào `.claude/skills/` của repo dự án để cả team có chung.
+Các thư mục phải nằm cạnh nhau. Rồi mở Claude Code trong repo đó và gõ:
+
+```text
+/code-workflow thiết lập cho repo này
+```
+
+Claude đọc repo, hỏi phần còn thiếu, rồi tạo `.claude/code-workflow.md` chứa mọi thứ riêng của dự án (lệnh, người duyệt, Bảng việc, cách phát hành, cách lùi).
+Skill không chứa thông tin của dự án nào. Sau đó:
+
+```text
+/code-workflow làm epic <tên hoặc link card>
+```
+
+Dự án phải tự có: lệnh test, cách chạy với dữ liệu thử, script build mobile nếu dùng phần mobile, và nơi đọc log lỗi nếu dùng kiểm vận hành.
