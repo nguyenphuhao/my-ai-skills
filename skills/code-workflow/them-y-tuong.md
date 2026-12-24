@@ -1,15 +1,10 @@
----
-name: code-workflow-add-idea
-description: "Ghi ý tưởng, bug hoặc yêu cầu cải tiến thành card trên Bảng việc của dự án dùng code-workflow. Dùng khi người dùng mô tả một ý tưởng, lỗi, chỗ bất tiện hay tính năng mong muốn, hoặc nói 'thêm vào board', 'tạo task', 'ghi lại ý này', 'gộp task', 'gộp thành epic'. Không dùng để code hay triển khai task."
----
-
 # Thêm ý tưởng vào Bảng việc
 
 Người dùng nói ý tưởng ngắn và tự nhiên. Việc của bạn là biến mỗi ý thành một card ở cột `idea`, đủ ngữ cảnh để người làm sau bắt đầu được ngay.
 Ở đây **không code**: chỉ đọc code để ghi chú, rồi ghi card.
 
-Bảng việc nằm ở đâu: mục Bảng việc trong `.claude/code-workflow.md` của repo. Trường của card và cách đặt vào GitHub Issues, Jira, Linear:
-file `references/bang-viec.md` của skill `code-workflow` (thư mục cạnh thư mục skill này). Repo chưa có file cấu hình thì hỏi một câu: ghi card ở đâu.
+Bảng việc nằm ở đâu: config: Bảng việc. Trường của card và cách đặt vào GitHub Issues, Jira, Linear: [references/bang-viec.md](references/bang-viec.md).
+Repo chưa có file cấu hình mà người dùng chỉ muốn ghi ý: hỏi một câu ghi card ở đâu, chưa cần thiết lập cả quy trình.
 
 ## Các bước cho mỗi ý
 
@@ -23,8 +18,8 @@ file `references/bang-viec.md` của skill `code-workflow` (thư mục cạnh th
    - `description`: mở đầu bằng **nguyên lời người dùng** trong ngoặc kép, không sửa lỗi gõ; rồi "Code liên quan:"; rồi "Làm rõ:" nếu có. Bug thì thêm
      cách tái hiện, kết quả thấy và kết quả mong đợi, trong phạm vi đã biết.
    - `aiNotes`, gạch đầu dòng ngắn: card chồng lấn, rủi ro hoặc giới hạn kỹ thuật, cách làm gợi ý, câu hỏi cần chốt khi lên plan.
-4. **Trả lời ngắn:** tên card, link, loại, điểm đáng lưu ý nhất. Cuối cùng hỏi còn ý nào nữa không (khi được gọi từ `code-workflow` thì dùng câu
-   hỏi của skill đó).
+4. **Trả lời ngắn:** tên card, link, loại, điểm đáng lưu ý nhất. Cuối cùng hỏi còn ý nào nữa không (khi đi từ mục "Việc chưa có trong bảng" thì
+   dùng câu hỏi ở mục đó).
 
 Người dùng sửa cách hiểu thì cập nhật card ngay, giữ nguyên lời gốc.
 

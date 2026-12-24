@@ -60,7 +60,7 @@ Mục tiêu: thay phỏng đoán bằng bằng chứng, để người duyệt c
 |---|---|---|
 | `vô hại` | Có bằng chứng là báo nhầm hoặc không ảnh hưởng người dùng | Ghi sổ kèm lý do và `reopen`. Không báo |
 | `chưa rõ` | Chưa tái hiện được | Ghi sổ, ghi cần thêm dữ liệu gì, `reopen`. Báo một lần |
-| `lỗi thật` | Tái hiện được, hoặc code cho thấy rõ đường đi tới lỗi | Tìm card trùng, chưa có thì tạo card theo `code-workflow-add-idea` (`kind: bug`). Báo và hỏi có muốn bắt đầu làm không |
+| `lỗi thật` | Tái hiện được, hoặc code cho thấy rõ đường đi tới lỗi | Tìm card trùng, chưa có thì tạo card theo `them-y-tuong.md` (`kind: bug`). Báo và hỏi có muốn bắt đầu làm không |
 
 Không chắc giữa hai loại thì chọn loại thận trọng hơn. Lỗi có thể làm mất dữ liệu thì không bao giờ `vô hại` nếu chưa tái hiện và xem dữ liệu sau đó.
 

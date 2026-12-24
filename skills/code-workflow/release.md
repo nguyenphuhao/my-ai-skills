@@ -24,7 +24,7 @@ Cùng session với `plan.md` và `build.md`. Người duyệt quyết ở đây
 2. Chuyển epic sang `review`, gửi người duyệt checklist kèm quyết định đáng xem. Mục được báo đạt thì tích `criteria`.
 3. Mọi dòng đã tích và người duyệt đặt `approved`: ghi `releaseNote` (một câu cho người dùng đọc), chuyển `status: release`.
 4. Phát hành theo config: Phát hành, hỏi trước mỗi lần phát. Nói rõ: ai nhận, mang thêm gì ngoài epic, lùi bằng cách nào, chưa thử ở đâu.
-   App mobile: skill `code-workflow-mobile`. Báo người dùng có bản mới: skill `code-workflow-marketing`, mục push.
+   App mobile: [mobile/mobile.md](mobile/mobile.md). Báo người dùng có bản mới: skill `marketing-workflow` nếu có cài, không thì soạn sẵn cho người duyệt tự gửi.
 5. Kiểm sau khi phát: mở bản thật, thấy đúng version và luồng chính chạy.
 6. Ghi sổ theo dõi (mục dưới), epic `done`, checkpoint cuối.
 

@@ -1,9 +1,9 @@
 ---
-name: code-workflow-marketing
-description: "Phần nội dung công khai của code-workflow: soạn, duyệt, hẹn giờ bài đăng mạng xã hội theo lô, đọc số liệu, dựng video demo ngắn, đồng bộ ảnh bìa và slogan trên các kênh, đăng bài vào nhóm, gửi push qua Firebase. Dùng khi người dùng nói 'soạn bài', 'hẹn giờ đăng', 'xem insight', 'làm video demo', 'reel', 'đổi ảnh bìa', 'đăng vào nhóm', 'gửi push', 'báo bản mới' cho sản phẩm của dự án."
+name: marketing-workflow
+description: "Quy trình nội dung công khai cho một sản phẩm, có người duyệt trước khi đăng: soạn, duyệt, hẹn giờ bài đăng mạng xã hội theo lô, đọc số liệu, dựng video demo ngắn, đồng bộ ảnh bìa và slogan trên các kênh, đăng bài vào nhóm, gửi push qua Firebase. Dùng khi người dùng gõ '/marketing-workflow <việc>', hoặc nói 'soạn bài', 'hẹn giờ đăng', 'xem insight', 'làm video demo', 'reel', 'đổi ảnh bìa', 'đăng vào nhóm', 'gửi push', 'báo bản mới' cho sản phẩm. Không dùng để code hay phát hành (skill code-workflow)."
 ---
 
-# Nội dung công khai
+# marketing-workflow: nội dung công khai
 
 Chọn một dòng, chỉ mở đúng file đó:
 
@@ -15,18 +15,15 @@ Chọn một dòng, chỉ mở đúng file đó:
 | Bài trong nhóm / cộng đồng của người khác | `bai-nhom.md` |
 | Push notification tới người dùng app | `push.md` |
 
-## Cấu hình cần có
+## Cấu hình
 
-Mục Marketing trong `.claude/code-workflow.md` của repo:
+Mọi thứ riêng của sản phẩm nằm trong **`.claude/marketing-workflow.md` của repo đang làm**. Các file ở đây viết "config" là nói tới file đó.
 
-- Người duyệt nội dung, và **thế nào là lời duyệt** (nút trên trang duyệt, hay câu trả lời trong chat).
-- Nơi để bài chờ duyệt (trang quản trị, bảng tính, Notion…).
-- Các kênh: link công khai, tên trang phải hiện khi đăng, giờ đăng.
-- Khối link bắt buộc trong mọi bài.
-- Giọng viết: xưng hô, độ dài, emoji, điều không được nói. Kèm 2–3 bài mẫu đã được khen.
-- Nguồn sự thật về tính năng: trang hướng dẫn, ghi chú phát hành.
-- Hệ thống thiết kế: màu, font, logo, lệnh dựng ảnh nếu có.
-- Push: Firebase project, các topic và người nhận của từng topic.
+- Có file: đọc một lần, dùng cho cả session.
+- Chưa có: chép [assets/config.mau.md](assets/config.mau.md) thành file đó, đọc trang chủ và repo để điền, hỏi **một lượt** phần còn thiếu (tối đa 4 câu), cho người
+  dùng xem rồi mới làm việc được nhờ.
+- Mục ghi `không có`: bỏ bước cần tới nó và nói rõ trong báo cáo. Không đoán giá trị.
+- Chạy tự động theo lịch: mẫu ở [assets/tac-vu-hen-gio.md](assets/tac-vu-hen-gio.md), chỉ tạo khi người dùng đồng ý.
 
 ## Luật chung
 
