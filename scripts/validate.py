@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm tra frontmatter của mọi skills/*/SKILL.md. Thoát mã 1 nếu có lỗi."""
+"""Kiểm tra frontmatter của mọi skills/*/SKILL.md và skill trong plugin. Thoát mã 1 nếu có lỗi."""
 import re
 import sys
 from pathlib import Path
@@ -23,7 +23,8 @@ def parse_frontmatter(text):
     return fields
 
 
-skill_dirs = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+SKILL_ROOTS = [ROOT / "skills", ROOT / "hutech" / "skills"]
+skill_dirs = sorted(p for root in SKILL_ROOTS for p in root.iterdir() if p.is_dir())
 for d in skill_dirs:
     f = d / "SKILL.md"
     if not f.exists():

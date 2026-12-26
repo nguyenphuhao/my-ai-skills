@@ -1,0 +1,17 @@
+{
+  "description": "Nạp lại quy tắc và trạng thái bài sau khi phiên bị compact hoặc mở lại",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/nap-lai.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
