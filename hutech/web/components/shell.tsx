@@ -29,7 +29,7 @@ export function Shell({ essays, current, pending, children }: {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
+        <div className="flex flex-wrap items-center gap-x-4 justify-between gap-y-1 px-4 py-2">
           {essays.length > 0 && (
             <select
               aria-label="Chọn bài"
@@ -41,7 +41,7 @@ export function Shell({ essays, current, pending, children }: {
               {essays.map((e) => <option key={e.id} value={e.id}>{e.title}</option>)}
             </select>
           )}
-          <nav className="flex flex-1 gap-1 overflow-x-auto" aria-label="Màn hình">
+          <nav className="order-last flex w-full gap-1 overflow-x-auto md:order-none md:w-auto md:flex-1" aria-label="Màn hình">
             {nav.map(({ href, label, icon: Icon, count }) => (
               <Link
                 key={href}

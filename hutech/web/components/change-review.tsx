@@ -130,7 +130,7 @@ export function ChangeReview({ essayId, changes, sources, evidence, narrow }: Pr
           {changes.length ? "Không có thay đổi nào khớp bộ lọc này." : "Chưa có đề xuất nào. Khi Claude đề xuất sửa bài, thay đổi sẽ hiện ở đây để bạn duyệt."}
         </p>
       ) : (
-        <div className={cn("grid min-h-0 flex-1", !narrow && "md:grid-cols-[17rem_1fr]")}>
+        <div className={cn("grid min-h-0 flex-1 grid-rows-[auto_1fr]", !narrow && "md:grid-cols-[17rem_1fr] md:grid-rows-1")}>
           <ol className={cn("overflow-y-auto border-b", narrow ? "max-h-44" : "max-h-56 md:max-h-[calc(100vh-6.5rem)] md:border-r md:border-b-0")}>
             {shown.map((c) => (
               <li key={c.id}>
