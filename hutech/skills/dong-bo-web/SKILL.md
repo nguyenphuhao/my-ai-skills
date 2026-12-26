@@ -33,6 +33,7 @@ Luôn dùng heredoc có nháy (`<<'JSON'`) để dấu nháy và `$` trong bài 
 | `essays/<id>/sources` | get, post | `authors`, `year`, `title`, `venue`, `doi`, `url`, `driveFileId`, `primary`, `fullTextRead`, `citedIn[]` |
 | `essays/<id>/evidence` | get, post | `sourceId`, `claimInEssay`, `images[{path, printedPage, pdfPage, caption}]`, `checks{concept, population, direction, primary}` mỗi mục `{result, note}`, `verdict` |
 | `essays/<id>/changes` | get, post | `section`, `location`, `before`, `after`, `reason`, `sourceIds[]`, `evidenceIds[]`, `revisionOf` |
+| `essays/<id>/document` | get | Lần đồng bộ gần nhất và việc cần làm trong Doc. Ghi bằng lệnh `dong-bo-doc`, xem `hutech:sua-bai-docs` |
 | `essays/<id>/questions` | get, post | `question`, `context`, `askedTo` (`nguoi-viet`, `giang-vien`), `status` (`open`, `answered`), `answer` |
 
 Sửa một mục: `patch essays/<id>/<loại>/<id mục>` với những trường cần đổi. `docId` và các ID Drive chỉ là ID, không phải cả link. Ghi theo thứ tự nguồn → bằng chứng → thay đổi, vì mục sau trỏ tới ID của mục trước.
@@ -45,8 +46,8 @@ pending ──> approved ──> applied
    └──────> needs_revision ──> (mục mới có revisionOf)
 ```
 
-- Người viết là người quyết định. Claude chỉ tự chuyển `approved` → `applied`, sau khi đã sửa và đọc lại Doc: `patch` với `{"status":"applied"}`.
-- Người viết duyệt trong chat: `{"status":"approved","decidedVia":"chat","note":"<nguyên văn lời họ>"}`. Không bao giờ dùng `decidedVia: "web"`; giá trị đó chỉ dành cho nút bấm trên website.
+- Người viết là người quyết định, trên website hoặc trong Google Docs. Mục có đề xuất trong Doc tự chuyển sang `applied` hay `rejected` khi chạy `dong-bo-doc`; API từ chối chuyển tay. Mục không có đề xuất thì sau khi sửa và đọc lại Doc mới `patch` với `{"status":"applied"}`.
+- Người viết duyệt trong chat: `{"status":"approved","decidedVia":"chat","note":"<nguyên văn lời họ>"}`. Không bao giờ dùng `decidedVia: "web"`: giá trị đó chỉ dành cho nút bấm trên website, còn `docs` do website tự ghi.
 - Nội dung một mục không sửa được sau khi tạo. Muốn đổi thì tạo mục mới.
 
 ## state.md

@@ -16,6 +16,7 @@ const HELP = `Cách dùng: node hutech.mjs <lệnh>
   post   <đường dẫn>         thêm; JSON đọc từ stdin
   patch  <đường dẫn>         sửa; JSON đọc từ stdin
   put-state <id>             ghi state.md; nội dung Markdown đọc từ stdin
+  dong-bo-doc <id> [file]    nạp kết quả đọc Google Doc (từ file, hoặc stdin)
   bang-chung    <tham số>    ảnh trang PDF có tô màu (--help để xem tham số)
   kiem-tra-nop  <tham số>    kiểm tra bản PDF trước khi nộp (--help để xem tham số)
 Tài liệu của người dùng: ${home}`;
@@ -96,6 +97,33 @@ const stdin = () => {
   return readFileSync(0, "utf8");
 };
 const jsonIn = () => { try { return JSON.parse(stdin()); } catch (e) { die(`JSON không hợp lệ: ${e.message}`); } };
+/** Kết quả công cụ MCP có thể bị bọc nhiều lớp; tìm đúng phần tài liệu. */
+function findDoc(v) {
+  if (typeof v === "string") {
+    const i = v.search(/[[{]/);
+    if (i < 0) return null;
+    try { return findDoc(JSON.parse(v.slice(i))); } catch { return null; }
+  }
+  if (!v || typeof v !== "object") return null;
+  if (typeof v.documentId === "string" && (v.tabs || v.body)) return v;
+  for (const x of Object.values(v)) { const d = findDoc(x); if (d) return d; }
+  return null;
+}
+async function syncDoc(id, file) {
+  const doc = findDoc(file ? readFileSync(file, "utf8") : stdin());
+  if (!doc) die("Không thấy tài liệu Google Doc trong dữ liệu đưa vào (có thể file bị cắt).");
+  const r = await api("PUT", `essays/${id}/document`, doc);
+  for (const m of r.moved) console.log(`${m.change} -> ${m.status} (duyệt qua ${m.via})`);
+  printWork(r.work);
+}
+function printWork(w) {
+  const ids = (xs) => xs.map((x) => `${x.change} = ${x.suggestionId}`).join(", ") || "không";
+  console.log(`CẦN CHẤP NHẬN trong Doc: ${ids(w.accept)}`);
+  console.log(`CẦN BÁC trong Doc: ${ids(w.reject)}`);
+  if (w.unlinked.length) console.log(`CHƯA CÓ ĐỀ XUẤT trong Doc: ${w.unlinked.join(", ")}`);
+  if (w.lost.length) console.log(`ĐỀ XUẤT BỊ XOÁ khỏi Doc, cần hỏi người viết: ${w.lost.join(", ")}`);
+  for (const x of w.replies) console.log(`TRẢ LỜI TRONG DOC cho ${x.change}: ${JSON.stringify(x.replies)}`);
+}
 const print = (v) => console.log(JSON.stringify(v, null, 2));
 
 async function buoc0() {
@@ -104,9 +132,10 @@ async function buoc0() {
   const { activeEssayId: id, essays } = await api("GET", "essays");
   console.log(`===== Website: ${base} · thư mục dữ liệu: ${data} =====`);
   if (!id) return console.log("CHƯA CÓ BÀI NÀO.");
-  const [essay, state, changes, questions] = await Promise.all([
+  const [essay, state, changes, questions, doc] = await Promise.all([
     api("GET", `essays/${id}`), api("GET", `essays/${id}/state`),
     api("GET", `essays/${id}/changes`), api("GET", `essays/${id}/questions`),
+    api("GET", `essays/${id}/document`),
   ]);
   const by = (s) => changes.filter((c) => c.status === s);
   const revised = new Set(changes.map((c) => c.revisionOf));
@@ -114,7 +143,8 @@ async function buoc0() {
   if (essays.length > 1) console.log(`Các bài khác: ${essays.filter((e) => e.id !== id).map((e) => e.id).join(", ")}`);
   console.log(`\n===== state.md =====\n${state.content || "(chưa có)"}`);
   console.log(`===== Thay đổi =====\nChờ duyệt: ${by("pending").map((c) => `${c.id} (${c.section}: ${c.reason})`).join("; ") || "không"}`);
-  console.log(`ĐÃ DUYỆT, CHƯA ÁP DỤNG: ${by("approved").map((c) => c.id).join(", ") || "không"}`);
+  console.log(`Bản sao Google Doc: ${doc.syncedAt ? `đồng bộ lúc ${doc.syncedAt}` : "CHƯA CÓ"}`);
+  printWork(doc.work);
   for (const c of by("needs_revision")) if (!revised.has(c.id)) console.log(`CẦN SỬA LẠI ${c.id} (${c.section}): ${c.note}`);
   if (changes.length) console.log(`Xem nội dung: node "${path.join(plugin, "scripts/hutech.mjs")}" get essays/${id}/changes`);
   console.log(`\n===== Câu hỏi mở =====`);
@@ -133,5 +163,6 @@ else if (cmd === "buoc-0") await buoc0();
 else if (cmd === "get") print(await api("GET", need()));
 else if (cmd === "post") print(await api("POST", need(), jsonIn()));
 else if (cmd === "patch") print(await api("PATCH", need(), jsonIn()));
+else if (cmd === "dong-bo-doc") await syncDoc(need(), process.argv[4]);
 else if (cmd === "put-state") print(await api("PUT", `essays/${need()}/state`, { content: stdin() }));
 else die(HELP);

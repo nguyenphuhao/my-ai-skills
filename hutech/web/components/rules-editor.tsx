@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -31,10 +32,16 @@ export function RulesEditor({ initial }: { initial: string }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-3 p-4 md:p-8">
-      <h1 className="text-xl font-semibold">Quy tắc</h1>
+    <div className="mx-auto flex min-h-screen w-full max-w-4xl flex-col gap-3 p-4 md:p-8">
+      <div className="flex items-center gap-3">
+        <Link href="/" aria-label="Về danh sách bài" className="grid size-11 place-items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo svg tĩnh */}
+          <img src="/logo.svg" alt="" className="size-9" />
+        </Link>
+        <h1 className="text-2xl">Quy tắc của Claude</h1>
+      </div>
       <p className="text-sm text-muted-foreground">Mọi skill đọc file này trước khi làm. Bản bạn sửa lưu ở thư mục tài liệu trên máy, cập nhật plugin không ghi đè.</p>
-      <Textarea aria-label="Nội dung rules.md" value={value} onChange={(e) => { setDraft(e.target.value); setMsg(""); }} className="min-h-[60vh] flex-1 bg-card font-mono text-sm leading-6" />
+      <Textarea aria-label="Nội dung rules.md" value={value} onChange={(e) => { setDraft(e.target.value); setMsg(""); }} className="min-h-[60vh] flex-1 rounded-xl bg-card p-4 font-mono text-sm leading-6" />
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={save} disabled={draft === null || !value.trim()}>Lưu quy tắc</Button>
         {draft !== null && <Button variant="ghost" onClick={() => { setDraft(null); setMsg(""); }}>Bỏ thay đổi</Button>}

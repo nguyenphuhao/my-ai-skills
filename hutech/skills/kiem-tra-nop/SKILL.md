@@ -28,7 +28,7 @@ Dùng danh sách yêu cầu từ `hutech:doc-de`. Số trang tính phần nào (
 - [ ] Không còn placeholder, chữ đỏ, comment chưa xử lý
 - [ ] Trích dẫn và danh mục khớp hai chiều
 - [ ] Mọi câu trích đã qua `hutech:kiem-chung-trich-dan`, không còn `chua_kiem` hay `khong_dat`
-- [ ] Không còn thay đổi `pending` hoặc `approved` chưa áp dụng trên website
+- [ ] Không còn đề xuất đang mở trong Google Doc (kể cả của người khác), không còn mục `pending` hoặc `approved` trên website
 - [ ] Tên file và cách nộp đúng yêu cầu
 
 Xem PDF bằng mắt (dựng ảnh từng trang bằng `pdftoppm`) để thấy bảng vỡ, tiêu đề rơi cuối trang.

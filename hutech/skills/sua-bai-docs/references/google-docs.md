@@ -2,6 +2,14 @@
 
 Tên yêu cầu dưới đây theo Google Docs API `batchUpdate`, dùng qua công cụ `update_doc` của MCP Google Docs. Xem mô tả công cụ trong phiên trước, vì tham số có thể khác.
 
+## Đề xuất
+- `writeControl: {"writeMode": "SUGGEST"}` biến mọi yêu cầu trong batch thành đề xuất. Mỗi yêu cầu `replaceAllText` thành một đề xuất riêng, nên gộp nhiều thay đổi vào một batch được.
+- Thêm câu mới: `insertText` ở chế độ đề xuất.
+- `acceptSuggestion` và `rejectSuggestion` nhận `suggestionId` (dạng `suggest.xxxx`), không kèm `writeMode`.
+- Trạng thái đọc lại ở `suggestions[].status`: `OPEN`, `ACCEPTED`, `REJECTED`.
+- Chữ được chấp nhận giữ font và cỡ của đoạn. Vẫn nên kiểm lại sau khi chấp nhận.
+- Không đề xuất được thay đổi cho header, footer và định dạng trang: các việc đó hỏi người viết rồi mới sửa thẳng.
+
 ## Sửa chữ
 - Đọc Doc, lấy `revisionId`. Mọi batch dùng chỉ số phải kèm `writeControl.requiredRevisionId`, để không ghi đè khi người viết đang gõ.
 - Chỉ số tính theo đơn vị UTF-16. Nhiều lần chèn trong một batch thì làm chỉ số **lớn trước**, để các chỉ số nhỏ không bị xê dịch.

@@ -8,6 +8,8 @@ import {
   TRANSITIONS, STATUS_LABEL,
   type Change, type CollectionName, type Collections, type Essay, type Evidence, type Source,
 } from "./schema";
+import { convertDoc, DocError, type DocCopy } from "./google-doc";
+import { docWork, isOpen, link, reconcile } from "./reconcile";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -167,17 +169,24 @@ export const addItem = (id: string, c: CollectionName, body: unknown) =>
     const base = { id: `${META[c].prefix}-${n}`, ...input, createdAt: new Date().toISOString() };
     const item =
       c === "changes"
-        ? { ...base, status: "pending", note: "", decidedVia: null, decidedAt: null, appliedAt: null }
+        ? { ...base, status: "pending", note: "", decidedVia: null, decidedAt: null, appliedAt: null, suggestionId: null }
         : base;
-    await writeJson(file(id, c), [...items, item]);
-    return item;
+    let next = [...items, item];
+    const doc = c === "changes" ? await getDocument(id) : null;
+    if (doc) next = link(next as Change[], doc);
+    await writeJson(file(id, c), next);
+    return next.at(-1);
   });
 
-function decide(change: Change, body: unknown): Change {
+function decide(change: Change, body: unknown, doc: DocCopy | null): Change {
   const p = changePatch.parse(body);
   if (!TRANSITIONS[change.status].includes(p.status))
     throw new ApiError(409, `${change.id} đang "${STATUS_LABEL[change.status]}", không chuyển sang "${STATUS_LABEL[p.status]}" được`);
   const now = new Date().toISOString();
+  if (p.status === "applied" && change.suggestionId)
+    throw new ApiError(409, `${change.id} có đề xuất trong Google Doc: chấp nhận đề xuất đó rồi đồng bộ lại, website tự chuyển trạng thái`);
+  if (p.status === "pending" && change.suggestionId && !isOpen(change, doc))
+    throw new ApiError(409, `Đề xuất của ${change.id} đã đóng trong Google Doc, không hoàn tác ở đây được`);
   if (p.status === "applied") return { ...change, status: "applied", appliedAt: now };
   if (p.status === "pending") return { ...change, status: "pending", note: "", decidedVia: null, decidedAt: null };
   if (!p.decidedVia) throw new ApiError(400, "Thiếu decidedVia (web hoặc chat)");
@@ -194,7 +203,7 @@ export const patchItem = (id: string, c: CollectionName, itemId: string, body: u
     const i = items.findIndex((x) => x.id === itemId);
     if (i < 0) throw new ApiError(404, `Không có ${itemId}`);
     let next: Collections[CollectionName];
-    if (c === "changes") next = decide(items[i] as Change, body);
+    if (c === "changes") next = decide(items[i] as Change, body, await getDocument(id));
     else {
       if (typeof body !== "object" || body === null) throw new ApiError(400, "Body phải là object JSON");
       const { id: keep, createdAt, ...current } = items[i];
@@ -205,6 +214,39 @@ export const patchItem = (id: string, c: CollectionName, itemId: string, body: u
     items[i] = next;
     await writeJson(file(id, c), items);
     return next;
+  });
+
+/* ---------- Bản sao Google Doc ---------- */
+
+export async function getDocument(id: string) {
+  await getEssay(id);
+  return readJson<DocCopy | null>(path.join(dir(id), "document.json"), null);
+}
+
+export async function documentStatus(id: string) {
+  const doc = await getDocument(id);
+  const changes = await list(id, "changes");
+  return { syncedAt: doc?.syncedAt ?? null, revisionId: doc?.revisionId ?? null, work: docWork(changes, doc) };
+}
+
+export const putDocument = (id: string, body: unknown) =>
+  locked(async () => {
+    const essay = await getEssay(id);
+    const now = new Date().toISOString();
+    let doc: DocCopy;
+    try {
+      doc = convertDoc(body, now);
+    } catch (e) {
+      throw e instanceof DocError ? new ApiError(400, e.message) : e;
+    }
+    if (doc.documentId !== essay.docId)
+      throw new ApiError(400, `Đây là Doc ${doc.documentId}, còn bài "${id}" gắn với ${essay.docId || "(chưa có docId)"}`);
+    const before = await list(id, "changes");
+    const after = reconcile(before, doc, now);
+    await writeJson(path.join(dir(id), "document.json"), doc);
+    await writeJson(file(id, "changes"), after);
+    const moved = after.filter((c, i) => c.status !== before[i].status).map((c) => ({ change: c.id, status: c.status, via: c.decidedVia }));
+    return { revisionId: doc.revisionId, moved, work: docWork(after, doc) };
   });
 
 /* ---------- state.md, rules.md, ảnh ---------- */

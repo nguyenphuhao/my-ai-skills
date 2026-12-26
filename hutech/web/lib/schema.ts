@@ -107,7 +107,10 @@ export type Change = z.output<typeof changeInput> &
   Stamp & {
     status: Status;
     note: string;
-    decidedVia: "web" | "chat" | null;
+    /** docs: người viết bấm chấp nhận hoặc bác ngay trong Google Docs. */
+    decidedVia: "web" | "chat" | "docs" | null;
+    /** Đề xuất tương ứng trong Google Doc; website tự gắn khi đồng bộ. */
+    suggestionId: string | null;
     decidedAt: string | null;
     appliedAt: string | null;
   };

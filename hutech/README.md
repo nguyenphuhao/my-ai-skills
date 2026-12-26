@@ -1,6 +1,6 @@
 # Plugin `hutech` và website duyệt tiểu luận
 
-Claude đọc đề, tìm nguồn, đối chiếu trích dẫn và **đề xuất** sửa bài. Người viết duyệt từng thay đổi trên website. Chỉ thay đổi đã duyệt mới được đưa vào Google Doc.
+Claude đọc đề, tìm nguồn, đối chiếu trích dẫn và **đề xuất** sửa bài. Đề xuất hiện ngay trong Google Doc ở chế độ Suggesting và trên website kèm lý do, bằng chứng. Người viết duyệt ở nơi nào cũng được; chữ gốc giữ nguyên tới khi được chấp nhận.
 
 ```
 hutech/                  # gốc plugin
@@ -45,7 +45,9 @@ Trong Claude Code:
 
 Skill tự bật website ở http://localhost:3939, nhắc bài đang ở đâu rồi làm tiếp.
 
-Phím tắt ở màn hình duyệt: `A` duyệt, `E` yêu cầu sửa lại, `R` bác, `U` đưa về chờ duyệt, `J`/`K` chuyển thay đổi.
+Website hiện bài như trang Google Docs, thẻ duyệt nằm ở lề phải cạnh chỗ sửa; Bằng chứng, Nguồn, Tiến độ mở ở cột bên cạnh. Duyệt trên website thì quyết định được đưa vào Google Doc khi Claude làm tiếp, vì website không tự gọi Google.
+
+Phím tắt: `A` duyệt, `E` trả lời để Claude sửa lại, `R` bác, `U` hoàn tác, `J`/`K` chuyển đề xuất.
 
 | Bước | Skill | Việc |
 |---|---|---|
@@ -54,7 +56,7 @@ Phím tắt ở màn hình duyệt: `A` duyệt, `E` yêu cầu sửa lại, `R`
 | 3 | `lay-nguon` | Tìm và tải toàn văn |
 | 4 | `kiem-chung-trich-dan` | Đối chiếu trích dẫn theo 4 câu hỏi |
 | 5 | `chup-bang-chung` | Ảnh trang gốc có tô màu |
-| 6 | `sua-bai-docs` | Đề xuất, chờ duyệt, sửa Doc |
+| 6 | `sua-bai-docs` | Đề xuất trong Doc, chờ duyệt, chấp nhận hoặc bác |
 | 7 | `kiem-tra-nop` | Kiểm tra trước khi nộp |
 | | `cai-dat`, `dong-bo-web` | Hỗ trợ |
 
@@ -66,7 +68,8 @@ Phím tắt ở màn hình duyệt: `A` duyệt, `E` yêu cầu sửa lại, `R`
   <id bài>/
     essay.json         # môn, đề, docId, hạn nộp, bước hiện tại, quy định dùng AI
     state.md           # trạng thái để nạp lại sau compact
-    changes.json       # thay đổi: before, after, reason, status, note, decidedVia, revisionOf
+    document.json      # bản sao Google Doc và trạng thái các đề xuất
+    changes.json       # thay đổi: before, after, reason, status, note, decidedVia, revisionOf, suggestionId
     sources.json       # nguồn
     evidence.json      # câu trích, 4 câu hỏi, ảnh
     evidence/          # ảnh PNG

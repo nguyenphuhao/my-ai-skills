@@ -6,6 +6,7 @@ import { request } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
+import { docMau } from "./doc-mau.mjs";
 
 const tmp = mkdtempSync(path.join(tmpdir(), "hutech-"));
 const data = path.join(tmp, "data");
@@ -102,11 +103,60 @@ test("hutech.mjs đọc được quyết định và ghi state.md", async () => 
   assert.equal(cli(["put-state", "thu"], "- Bước 4, dấu $HOME và \"nháy\"\n").status, 0);
   const out = cli(["buoc-0"]);
   assert.equal(out.status, 0, out.stderr);
-  assert.match(out.stdout, new RegExp(`ĐÃ DUYỆT, CHƯA ÁP DỤNG: .*${c.id}`));
+  assert.match(out.stdout, new RegExp(`CHƯA CÓ ĐỀ XUẤT trong Doc: .*${c.id}`));
   assert.match(out.stdout, /dấu \$HOME và "nháy"/);
   const bad = cli(["patch", `essays/thu/changes/${c.id}`], '{"status":"rejected","decidedVia":"web"}');
   assert.notEqual(bad.status, 0);
   assert.match(bad.stderr, /Đã duyệt/);
+});
+
+test("đồng bộ Google Doc: gắn đề xuất và đối chiếu quyết định hai chiều", async () => {
+  await api("POST", "essays", { id: "doc", title: "Bài có Doc", subject: "Môn", docId: "DOC1" });
+  const add = async (b, a) => (await api("POST", "essays/doc/changes", { section: "1", before: b, after: a, reason: "thử" })).json.id;
+  const [web, docs, bac, cho] = [await add("một", "hai"), await add("ba", "bốn"), await add("năm", "sáu"), await add("", "câu thêm")];
+  const get = async (id) => (await api("GET", "essays/doc/changes")).json.find((c) => c.id === id);
+  const thay = (id, b, a) => [{ ins: id, t: a }, { del: id, t: b }];
+  const p = [{ h: "Mở đầu" }, ["x ", ...thay("s1", "một", "hai"), " y ", ...thay("s2", "ba", "bốn")], [...thay("s3", "năm", "sáu"), { ins: "s4", t: " câu thêm" }]];
+
+  // Lần đầu: bốn đề xuất còn mở, website tự gắn
+  let r = await api("PUT", "essays/doc/document", docMau("DOC1", p));
+  assert.equal(r.status, 200, JSON.stringify(r.json));
+  assert.deepEqual(await Promise.all([web, docs, bac, cho].map(async (x) => (await get(x)).suggestionId)), ["s1", "s2", "s3", "s4"]);
+
+  const saved = JSON.parse(readFileSync(path.join(data, "doc/document.json"), "utf8"));
+  assert.deepEqual(saved.blocks[1].runs.slice(1, 3).map((r) => r.t), ["một", "hai"], "chữ cũ trước, chữ mới sau");
+
+  // Quyết định trên website thành việc cần làm trong Doc; không tự đánh dấu đã áp dụng được
+  await api("PATCH", `essays/doc/changes/${web}`, { status: "approved", decidedVia: "web" });
+  await api("PATCH", `essays/doc/changes/${bac}`, { status: "rejected", decidedVia: "web" });
+  assert.equal((await api("PATCH", `essays/doc/changes/${web}`, { status: "applied" })).status, 409);
+  const w = (await api("GET", "essays/doc/document")).json.work;
+  assert.deepEqual([w.accept, w.reject], [[{ change: web, suggestionId: "s1" }], [{ change: bac, suggestionId: "s3" }]]);
+
+  // Claude làm xong s1, s3; người viết tự chấp nhận s2 trong Docs
+  r = await api("PUT", "essays/doc/document", docMau("DOC1", [{ h: "Mở đầu" }, ["x hai y bốn"], ["năm", { ins: "s4", t: " câu thêm" }]], [["s1", "ACCEPTED"], ["s2", "ACCEPTED"], ["s3", "REJECTED"], ["s4", "OPEN"]]));
+  assert.deepEqual([(await get(web)).status, (await get(web)).decidedVia], ["applied", "web"]);
+  assert.deepEqual([(await get(docs)).status, (await get(docs)).decidedVia], ["applied", "docs"]);
+  assert.equal((await get(bac)).status, "rejected");
+  assert.equal((await get(cho)).status, "pending");
+  assert.deepEqual([r.json.work.accept, r.json.work.reject], [[], []]);
+  assert.equal((await api("PATCH", `essays/doc/changes/${bac}`, { status: "pending" })).status, 409, "đề xuất đã đóng thì không hoàn tác");
+
+  // Người viết xoá đề xuất s4 khỏi Doc: báo để hỏi, không đoán
+  r = await api("PUT", "essays/doc/document", docMau("DOC1", [["x hai y bốn"]], [["s1", "ACCEPTED"]]));
+  assert.deepEqual(r.json.work.lost, [cho]);
+});
+
+test("đồng bộ Google Doc: duyệt trong Docs trước lần đồng bộ đầu, và dữ liệu sai", async () => {
+  const c = (await api("POST", "essays/doc/changes", { section: "1", before: "cũ", after: "mới", reason: "thử" })).json.id;
+  const dong = docMau("DOC1", [["mới"]], [["s9", "ACCEPTED", "Replace: “cũ” with “mới”"]]);
+  // Kết quả công cụ MCP bọc trong khối chữ, như file Claude Code lưu ra
+  const out = cli(["dong-bo-doc", "doc"], JSON.stringify([{ type: "text", text: JSON.stringify({ content: dong }) }]));
+  assert.equal(out.status, 0, out.stderr);
+  assert.match(out.stdout, new RegExp(`${c} -> applied \\(duyệt qua docs\\)`));
+  assert.equal((await api("PUT", "essays/doc/document", { ...dong, documentId: "KHAC" })).status, 400);
+  assert.equal((await api("PUT", "essays/doc/document", { ...dong, suggestionsViewMode: "PREVIEW_WITHOUT_SUGGESTIONS" })).status, 400);
+  assert.notEqual(cli(["dong-bo-doc", "doc"], '{"documentId":"DOC1","ta').status, 0, "file bị cắt");
 });
 
 test("sửa quy tắc trên web: lưu ở thư mục người dùng, hook đọc bản đó", async () => {
@@ -117,7 +167,8 @@ test("sửa quy tắc trên web: lưu ở thư mục người dùng, hook đọc
   assert.equal((await api("PUT", "rules", { content: "  " })).status, 400);
 });
 
-test("hook chỉ nạp lại cho phiên đã dùng hutech, và không vượt 10.000 ký tự", () => {
+test("hook chỉ nạp lại cho phiên đã dùng hutech, và không vượt 10.000 ký tự", async () => {
+  await api("POST", "essays/thu/activate", {});
   const transcript = path.join(tmp, "t.jsonl");
   const run = () => spawnSync("node", [path.join(plugin, "hooks/nap-lai.mjs")], {
     input: JSON.stringify({ source: "compact", transcript_path: transcript }), encoding: "utf8", env: { ...process.env, HUTECH_HOME: tmp },
