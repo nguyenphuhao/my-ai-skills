@@ -69,7 +69,3 @@ Claude Code trong repo đó và gõ:
 Claude đọc repo, hỏi phần còn thiếu, rồi tạo file cấu hình chứa mọi thứ riêng của dự án. Skill không chứa thông tin của dự án nào.
 
 Dự án phải tự có: lệnh test, cách chạy với dữ liệu thử, script build mobile nếu có app, và nơi đọc log lỗi nếu dùng kiểm vận hành.
-
-## Plugin `hutech`
-
-Quy trình 7 bước làm tiểu luận (`/hutech:tieu-luan`) kèm website chạy trên máy để duyệt từng thay đổi trước khi sửa bài. Đây là plugin nên cài khác với các skill trong `skills/`: xem [hutech/README.md](hutech/README.md).
