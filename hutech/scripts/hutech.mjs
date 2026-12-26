@@ -113,9 +113,10 @@ async function buoc0() {
   console.log(`Bài đang làm: ${JSON.stringify(essay, null, 2)}`);
   if (essays.length > 1) console.log(`Các bài khác: ${essays.filter((e) => e.id !== id).map((e) => e.id).join(", ")}`);
   console.log(`\n===== state.md =====\n${state.content || "(chưa có)"}`);
-  console.log(`===== Thay đổi =====\nChờ duyệt: ${by("pending").map((c) => c.id).join(", ") || "không"}`);
+  console.log(`===== Thay đổi =====\nChờ duyệt: ${by("pending").map((c) => `${c.id} (${c.section}: ${c.reason})`).join("; ") || "không"}`);
   console.log(`ĐÃ DUYỆT, CHƯA ÁP DỤNG: ${by("approved").map((c) => c.id).join(", ") || "không"}`);
   for (const c of by("needs_revision")) if (!revised.has(c.id)) console.log(`CẦN SỬA LẠI ${c.id} (${c.section}): ${c.note}`);
+  if (changes.length) console.log(`Xem nội dung: node "${path.join(plugin, "scripts/hutech.mjs")}" get essays/${id}/changes`);
   console.log(`\n===== Câu hỏi mở =====`);
   const open = questions.filter((q) => q.status === "open");
   console.log(open.map((q) => `${q.id} [${q.askedTo}] ${q.question}`).join("\n") || "không");
