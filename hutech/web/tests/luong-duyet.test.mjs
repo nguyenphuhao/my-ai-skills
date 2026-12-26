@@ -154,6 +154,8 @@ test("đồng bộ Google Doc: duyệt trong Docs trước lần đồng bộ đ
   const out = cli(["dong-bo-doc", "doc"], JSON.stringify([{ type: "text", text: JSON.stringify({ content: dong }) }]));
   assert.equal(out.status, 0, out.stderr);
   assert.match(out.stdout, new RegExp(`${c} -> applied \\(duyệt qua docs\\)`));
+  const raw = JSON.stringify({ content: dong });
+  for (const form of [raw, JSON.stringify(raw), `Kết quả:\n${raw}\n(hết)`]) assert.equal(cli(["dong-bo-doc", "doc"], form).status, 0, form.slice(0, 40));
   assert.equal((await api("PUT", "essays/doc/document", { ...dong, documentId: "KHAC" })).status, 400);
   assert.equal((await api("PUT", "essays/doc/document", { ...dong, suggestionsViewMode: "PREVIEW_WITHOUT_SUGGESTIONS" })).status, 400);
   assert.notEqual(cli(["dong-bo-doc", "doc"], '{"documentId":"DOC1","ta').status, 0, "file bị cắt");

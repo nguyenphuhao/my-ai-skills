@@ -100,9 +100,14 @@ const jsonIn = () => { try { return JSON.parse(stdin()); } catch (e) { die(`JSON
 /** Kết quả công cụ MCP có thể bị bọc nhiều lớp; tìm đúng phần tài liệu. */
 function findDoc(v) {
   if (typeof v === "string") {
-    const i = v.search(/[[{]/);
-    if (i < 0) return null;
-    try { return findDoc(JSON.parse(v.slice(i))); } catch { return null; }
+    const from = v.search(/[[{]/);
+    const to = Math.max(v.lastIndexOf("}"), v.lastIndexOf("]")) + 1;
+    if (from < 0) return null;
+    // Cả chuỗi là JSON, hoặc JSON nằm giữa vài dòng chữ khác
+    for (const s of [v, v.slice(from, to)]) {
+      try { return findDoc(JSON.parse(s)); } catch { /* thử cách kế tiếp */ }
+    }
+    return null;
   }
   if (!v || typeof v !== "object") return null;
   if (typeof v.documentId === "string" && (v.tabs || v.body)) return v;
